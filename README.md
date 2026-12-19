@@ -7,12 +7,28 @@ brew install --cask prisma-labs-dev/tap/<cask>      # Mac apps
 
 | Name | Kind | Install |
 | --- | --- | --- |
+| [my-wispr](#my-wispr) | Mac dictation | `brew install --cask prisma-labs-dev/tap/my-wispr` |
 | [context-lens](https://github.com/Prisma-Labs-Dev/context-lens) | Mac app + CLI | `brew install --cask prisma-labs-dev/tap/context-lens` |
 | [confluence-cli](https://github.com/Prisma-Labs-Dev/confluence-cli) | CLI | `brew install prisma-labs-dev/tap/confluence-cli` |
 | [jira-cli](https://github.com/Prisma-Labs-Dev/jira-cli) | CLI | `brew install prisma-labs-dev/tap/jira-cli` |
 
 Formulas sit at the repo root (`confluence-cli.rb` is updated by GoReleaser). Casks live in
 `Casks/`.
+
+## My Wispr
+
+Local dictation for Apple Silicon Macs on macOS 14 or newer.
+
+```bash
+brew install --cask prisma-labs-dev/tap/my-wispr
+open -a "My Wispr"
+```
+
+Homebrew installs uv and FFmpeg. First launch downloads Python, the speech dependencies and the model. In Setup & Status, allow Microphone and Accessibility. Once the model is warm, hold Right Option to speak and release to paste. Double-tap for hands-free dictation.
+
+The app and transcription service start at login. Recordings, history and the dictionary are stored on your Mac. My Wispr imports any locally available Wispr Flow recordings and dictionary entries. Learning from corrections reads edited text in the active field and can match terminal dictations against local Claude Code and Codex logs. Turn it off under Setup & Status → Text. The optional Learn with Haiku feature sends corrected snippets and dictionary terms to a configured company proxy and is off by default.
+
+Use `brew upgrade --cask prisma-labs-dev/tap/my-wispr` and reopen the app to update. Use `brew uninstall --cask my-wispr` to remove it. Your history, dictionary and downloaded models remain on this Mac.
 
 ## Adding an app to this tap
 
